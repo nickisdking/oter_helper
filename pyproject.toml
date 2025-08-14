@@ -1,0 +1,28 @@
+[project]
+name = "otel-helper"
+version = "0.1.0"
+description = "A library to help instrument metric data"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "opentelemetry-api>=1.20.0",
+    "opentelemetry-exporter-otlp-proto-grpc>=1.20.0",
+    "opentelemetry-exporter-richconsole>=0.57b0",
+    "opentelemetry-instrumentation-fastapi>=0.41b0",
+    "opentelemetry-instrumentation-requests>=0.41b0",
+    "opentelemetry-instrumentation-sqlalchemy>=0.41b0",
+    "opentelemetry-sdk>=1.20.0",
+    "pydantic>=2.11.7",
+]
+
+[project.scripts]
+otel-helper = "otel_helper:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.4.1",
+]
